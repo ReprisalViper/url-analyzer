@@ -1,0 +1,8 @@
+pandas>=2.3.3,<3.1
+numpy>=2.4.4,<3.0
+scikit-learn>=1.8.0,<1.9
+xgboost>=3.1.0,<3.2
+matplotlib>=3.10,<3.11
+joblib>=1.5,<1.6
+streamlit>=1.50,<1.51
+ucimlrepo>=0.0.7,<0.1

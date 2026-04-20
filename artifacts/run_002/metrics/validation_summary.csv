@@ -1,0 +1,5 @@
+model,cv_f1,val_accuracy,val_precision,val_recall,val_f1,val_roc_auc,best_params
+xgb,0.9983816073513477,0.9982156007477483,0.9970911600848,0.9998022543009689,0.9984448668262941,0.999015117434427,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.1, ""max_depth"": 4, ""min_child_weight"": 1, ""n_estimators"": 300, ""reg_lambda"": 1.0, ""subsample"": 1.0}"
+logreg,0.9982283859365169,0.9981589531524386,0.9968458922675077,0.9999505635752423,0.9983958143093363,0.9988872771613319,"{""clf__C"": 1.0, ""clf__class_weight"": ""balanced"", ""clf__max_iter"": 1000}"
+rf,0.9984238576450088,0.9981023055571291,0.9970905863208245,0.999604508601938,0.9983459648949564,0.9986700460748267,"{""class_weight"": ""balanced_subsample"", ""max_depth"": null, ""max_features"": 0.5, ""min_samples_leaf"": 2, ""min_samples_split"": 2, ""n_estimators"": 300}"
+dummy,,0.5729337789610831,0.5729337789610831,1.0,0.728490654373897,0.5,"{""strategy"": ""prior""}"
