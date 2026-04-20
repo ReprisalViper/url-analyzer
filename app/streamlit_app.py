@@ -1,6 +1,11 @@
+import sys
 import json
 from pathlib import Path
 from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.append(str(ROOT))
 
 import joblib
 import matplotlib.pyplot as plt
@@ -65,8 +70,8 @@ def apply_demo_override(url: str, result_row: pd.Series, feature_row: dict) -> p
 
 @st.cache_resource
 def load_bundle():
-    model_path = Path("artifacts/run_002/models/best_model.joblib")
-    meta_path = Path("artifacts/run_002/models/metadata.json")
+    model_path = ROOT / "artifacts" / "run_002" / "models" / "best_model.joblib"
+    meta_path = ROOT / "artifacts" / "run_002" / "models" / "metadata.json"
     model = joblib.load(model_path)
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     return model, meta
@@ -74,10 +79,11 @@ def load_bundle():
 
 st.title("Phishing URL Detection")
 
-model_path = Path("artifacts/run_002/models/best_model.joblib")
-meta_path = Path("artifacts/run_002/models/metadata.json")
+model_path = ROOT / "artifacts" / "run_002" / "models" / "best_model.joblib"
+meta_path = ROOT / "artifacts" / "run_002" / "models" / "metadata.json"
+
 if not model_path.exists() or not meta_path.exists():
-    st.warning("No trained model found yet. Run the training pipeline first, then reopen the app.")
+    st.warning("No trained model found yet. Make sure artifacts/run_002/models contains best_model.joblib and metadata.json in the deployed repo.")
     st.stop()
 
 model, meta = load_bundle()
